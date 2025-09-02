@@ -11,8 +11,7 @@ import {
   Edit, 
   Download,
   CheckCircle,
-  Clock,
-  DollarSign
+  Clock
 } from 'lucide-react'
 import { format } from 'date-fns'
 
@@ -59,7 +58,7 @@ export default function InvoicesPage() {
     }
   }
 
-  const filteredInvoices = invoices.filter(invoice => {
+  const filteredInvoices = invoices.filter((invoice: Invoice) => {
     const matchesSearch = invoice.customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          invoice.invoiceNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          invoice.customer.email?.toLowerCase().includes(searchTerm.toLowerCase())

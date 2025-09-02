@@ -13,9 +13,7 @@ import {
   Mail,
   Phone,
   MapPin,
-  Calendar,
-  DollarSign,
-  FileText
+  Calendar
 } from 'lucide-react'
 import Link from 'next/link'
 import { format } from 'date-fns'
