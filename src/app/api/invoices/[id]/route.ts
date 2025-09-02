@@ -5,7 +5,7 @@ import { prisma } from '@/lib/db'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions)
@@ -14,8 +14,9 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { id } = await params
     const invoice = await prisma.invoice.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: {
         customer: true,
         items: true,
@@ -38,7 +39,7 @@ export async function GET(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions)
@@ -50,9 +51,10 @@ export async function PATCH(
     const body = await request.json()
     const { isPaid, paidDate, remarks } = body
 
+    const { id } = await params
     // Get current invoice for audit log
     const currentInvoice = await prisma.invoice.findUnique({
-      where: { id: params.id },
+      where: { id },
     })
 
     if (!currentInvoice) {
@@ -74,7 +76,7 @@ export async function PATCH(
 
     // Update invoice
     const updatedInvoice = await prisma.invoice.update({
-      where: { id: params.id },
+      where: { id },
       data: updateData,
       include: {
         customer: true,
@@ -86,7 +88,7 @@ export async function PATCH(
     if (typeof isPaid === 'boolean' && isPaid !== currentInvoice.isPaid) {
       await prisma.auditLog.create({
         data: {
-          invoiceId: params.id,
+          invoiceId: id,
           action: 'PAYMENT_STATUS_CHANGED',
           oldValue: currentInvoice.isPaid ? 'Paid' : 'Unpaid',
           newValue: isPaid ? 'Paid' : 'Unpaid',
@@ -107,7 +109,7 @@ export async function PATCH(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions)
@@ -129,9 +131,10 @@ export async function PUT(
       isPaid,
     } = body
 
+    const { id } = await params
     // Get current invoice for audit log
     const currentInvoice = await prisma.invoice.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: { customer: true, items: true },
     })
 
@@ -162,7 +165,7 @@ export async function PUT(
 
     // Update invoice
     const updatedInvoice = await prisma.invoice.update({
-      where: { id: params.id },
+      where: { id },
       data: {
         totalAmount,
         currency,

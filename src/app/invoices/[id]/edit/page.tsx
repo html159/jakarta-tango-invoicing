@@ -104,7 +104,7 @@ export default function EditInvoicePage() {
           remarks: data.remarks || '',
           paymentInfo: data.paymentInfo || '',
           isPaid: data.isPaid,
-          items: data.items.map((item: any) => ({
+          items: data.items.map((item: { ticketType: 'SINGLE_DAY' | 'THREE_DAY'; quantity: number; unitPrice: number }) => ({
             ticketType: item.ticketType,
             quantity: item.quantity,
             unitPrice: item.unitPrice,
@@ -425,11 +425,4 @@ export default function EditInvoicePage() {
       </div>
     </div>
   )
-
-  function formatCurrency(amount: number, currency: 'USD' | 'IDR') {
-    return new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'id-ID', {
-      style: 'currency',
-      currency: currency,
-    }).format(amount)
-  }
 }
