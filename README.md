@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jakarta Tango Marathon - Invoicing System
 
-## Getting Started
+A comprehensive sales invoicing system for the Jakarta Tango Marathon event with PDF generation, QR codes, and Excel export capabilities.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Role-based Authentication**: Super admin and sales admin access levels
+- **Invoice Management**: Create, edit, and manage invoices with audit trails
+- **PDF Generation**: Generate invoices and receipts with QR codes
+- **Dashboard**: Real-time revenue, income, and receivables tracking
+- **Excel/CSV Export**: Export sales data and invoice reports
+- **Multi-currency Support**: USD and IDR pricing
+- **Ticket Verification**: QR code-based ticket verification system
+
+## Default Accounts
+
+- **Super Admin**: `admin` / `ganchoboleo`
+- **Sales Admin**: `sales` / `tango`
+
+## Quick Start
+
+1. **Initialize Database**: Visit `/setup` to initialize the database with default data
+2. **Login**: Use one of the default accounts to access the system
+3. **Create Invoices**: Start creating invoices for your customers
+4. **Generate PDFs**: Download invoice and receipt PDFs
+5. **Export Data**: Export sales reports and invoice data
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React, TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes, Prisma ORM
+- **Database**: SQLite (for easy deployment)
+- **Authentication**: NextAuth.js
+- **PDF Generation**: jsPDF with QR codes
+- **Export**: xlsx library for Excel files
+
+## Environment Variables
+
+Create a `.env.local` file with:
+
+```
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your-secret-key-here"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+This application is designed to be deployed on Vercel for free:
 
-To learn more about Next.js, take a look at the following resources:
+1. Push to GitHub
+2. Connect to Vercel
+3. Deploy with environment variables
+4. Visit `/setup` to initialize the database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Invoice Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Customer information management
+- Multiple ticket types (Single Day, Three Day)
+- Multi-currency support (USD/IDR)
+- Payment status tracking
+- Audit trail for changes
+- PDF generation with QR codes
+- Receipt generation for paid invoices
 
-## Deploy on Vercel
+## Admin Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Dashboard with financial overview
+- Invoice management and editing
+- Settings panel for pricing and payment info
+- Excel/CSV export functionality
+- Role-based access control
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Sales Admin Features
+
+- Invoice creation and management
+- PDF generation and downloads
+- Dashboard viewing
+- Limited export capabilities
