@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/db'
 import { addDays } from 'date-fns'
+import { CreateInvoiceRequest } from '@/types/invoice'
 
 export async function GET() {
   try {
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const body = await request.json()
+    const body: CreateInvoiceRequest = await request.json()
     const {
       customerName,
       customerPhone,
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
     const invoiceNumber = `JTM-${String(invoiceCount + 1).padStart(4, '0')}`
 
     // Calculate total amount
-    const totalAmount = items.reduce((total: number, item: any) => {
+    const totalAmount = items.reduce((total: number, item) => {
       return total + (item.quantity * item.unitPrice)
     }, 0)
 
@@ -97,7 +98,7 @@ export async function POST(request: NextRequest) {
         remarks,
         paymentInfo,
         items: {
-          create: items.map((item: any) => ({
+          create: items.map((item) => ({
             description: item.ticketType === 'SINGLE_DAY' ? 'Single Day Entry' : 'Three Day Entry',
             quantity: item.quantity,
             unitPrice: item.unitPrice,

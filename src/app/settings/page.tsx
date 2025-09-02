@@ -50,12 +50,6 @@ export default function SettingsPage() {
   const [showNewPricing, setShowNewPricing] = useState(false)
   const [loading, setLoading] = useState(false)
 
-  // Redirect if not admin
-  if (session?.user?.role !== 'ADMIN') {
-    router.push('/dashboard')
-    return null
-  }
-
   const paymentForm = useForm<PaymentInfoForm>({
     resolver: zodResolver(paymentInfoSchema),
   })
@@ -63,11 +57,6 @@ export default function SettingsPage() {
   const pricingForm = useForm<PricingForm>({
     resolver: zodResolver(pricingSchema),
   })
-
-  useEffect(() => {
-    fetchPaymentInfo()
-    fetchPricingOptions()
-  }, [])
 
   const fetchPaymentInfo = async () => {
     try {
@@ -91,6 +80,17 @@ export default function SettingsPage() {
     } catch (error) {
       console.error('Error fetching pricing options:', error)
     }
+  }
+
+  useEffect(() => {
+    fetchPaymentInfo()
+    fetchPricingOptions()
+  }, [])
+
+  // Redirect if not admin
+  if (session?.user?.role !== 'ADMIN') {
+    router.push('/dashboard')
+    return null
   }
 
   const onSubmitPaymentInfo = async (data: PaymentInfoForm) => {

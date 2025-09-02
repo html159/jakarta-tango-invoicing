@@ -59,7 +59,11 @@ export async function PATCH(
       return NextResponse.json({ error: 'Invoice not found' }, { status: 404 })
     }
 
-    const updateData: any = {}
+    const updateData: {
+      isPaid?: boolean
+      paidDate?: Date | null
+      remarks?: string
+    } = {}
     if (typeof isPaid === 'boolean') {
       updateData.isPaid = isPaid
       updateData.paidDate = isPaid ? (paidDate ? new Date(paidDate) : new Date()) : null
@@ -136,7 +140,7 @@ export async function PUT(
     }
 
     // Calculate new total amount
-    const totalAmount = items.reduce((total: number, item: any) => {
+    const totalAmount = items.reduce((total: number, item: { quantity: number; unitPrice: number }) => {
       return total + (item.quantity * item.unitPrice)
     }, 0)
 
@@ -167,7 +171,7 @@ export async function PUT(
         isPaid,
         paidDate: isPaid ? (currentInvoice.isPaid ? currentInvoice.paidDate : new Date()) : null,
         items: {
-          create: items.map((item: any) => ({
+          create: items.map((item: { ticketType: 'SINGLE_DAY' | 'THREE_DAY'; quantity: number; unitPrice: number }) => ({
             description: item.ticketType === 'SINGLE_DAY' ? 'Single Day Entry' : 'Three Day Entry',
             quantity: item.quantity,
             unitPrice: item.unitPrice,
